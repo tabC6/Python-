@@ -1,0 +1,49 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Sat Dec 10 02:14:07 2022
+
+@author: tabitha
+"""
+
+import re
+
+#input the name of a FastA file and thereafter reads in the content of the file
+with open("gene_sequence.fasta") as f:
+     #remove the newline character from each line 
+     given_sequence=[]
+     seq=''
+     for line in f:
+         if re.match(r">", line):
+             given_sequence.append(seq)
+             seq=''
+         else:
+            seq+=line.rstrip("\n")
+     given_sequence.append(seq) #concatenate all lines into one string,no header line
+     given_sequence=given_sequence[1:]
+     concat_string=''.join(given_sequence)
+     print("The string is: \n",concat_string)
+     
+     #sequence should be split on the stop codon and generate substrings
+     substrings=[]
+     for stop_codon in ["TAG", "TAA", "TGA"] :
+         splitlist=concat_string.split(stop_codon)
+         #ATG
+         for string in splitlist:
+             regex = r"ATG" 
+             output=re.split(regex, string,maxsplit=1)
+             str1="ATG"+"".join(output)+stop_codon
+             #calculate the length of each having a start and stop codon
+             substrings.append((len(str1),str1,))
+     print("The substrings are: \n", substrings)     
+     #new file sorted by length in descending order
+     results = sorted(substrings, key=lambda value: value[0])
+     results.reverse()
+     print("The decending order is: \n",results)
+     
+with open("results_file.txt",'w') as f1:
+         f1.write("Length"+"\t"+"Substring"+"\n")
+         for new in results:
+             str2_write=str(new[0])+"\t" + new[1]+"\n"
+             f1.write(str2_write)
+         
+     
