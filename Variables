@@ -1,0 +1,21 @@
+# -*- coding: utf-8 -*-
+"""
+Created on Thu Nov 17 00:35:44 2022
+
+@author: tabitha
+"""
+
+DNA_sequence_1=input("ENTER DNA sequence 1: ")
+DNA_sequence_2=input("ENTER DNA sequence 2: ")
+First_DNA_sequence_with_uppercase_letters=DNA_sequence_1.upper()
+print("first DNA sequence with uppercase letters:",First_DNA_sequence_with_uppercase_letters)
+Second_DNA_sequence_with_uppercase_letters=DNA_sequence_2.upper()
+print("Second DNA sequence with uppercase letters: ",Second_DNA_sequence_with_uppercase_letters)
+First_DNA_sequence_with_T_masked=First_DNA_sequence_with_uppercase_letters.replace('T','_')
+print("First_DNA_sequence_with_T_masked :",First_DNA_sequence_with_T_masked)
+Second_DNA_sequence_with_T_masked=Second_DNA_sequence_with_uppercase_letters.replace('T','_')
+print("Second_DNA_sequence_with_T_masked :", Second_DNA_sequence_with_T_masked)
+print("First nucleoide of the first DNA sequence: ", First_DNA_sequence_with_uppercase_letters[0])
+print("Last nucleoide of the first DNA sequence: ", First_DNA_sequence_with_uppercase_letters[-1])
+print("First nucleoide of the second DNA sequence: ", Second_DNA_sequence_with_uppercase_letters[0])
+print("Last nucleoide of the second DNA sequence: ", Second_DNA_sequence_with_uppercase_letters[-1])
