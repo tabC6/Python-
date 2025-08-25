@@ -1,0 +1,49 @@
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+#function for calculating log 2 transformation,after checking that there are no zeroes by using this(print((data_mean == 0).sum().sum()))
+def log_transform(data_mean):
+    data_log=np.log2(data_mean)
+    return data_log
+#function for calculating fold change
+def fold_change(a,b):
+    log2FC = a-b
+    return log2FC
+def results(filename):
+    data=pd.read_csv(filename,sep='\t')
+    data['data_mean_ms'] = data.iloc[:,1: 15].mean(axis=1)
+    data['data_mean_HC']=data.iloc[:,16:29].mean(axis=1)
+
+    data['log2_values_ms']=log_transform(data['data_mean_ms'])
+    data['log2_values_HC']=log_transform(data['data_mean_HC'])
+
+    
+    data['fold_change']=fold_change(data['log2_values_ms'],data['log2_values_HC'])
+
+    
+    return data.loc[:,["SYMBOL","fold_change"]]
+
+
+   
+
+data_FC=results('MS_expression_data.tsv')  
+print(data_FC)
+
+
+
+#plot for data
+def plot(data_FC):
+
+    top_values=data_FC.sort_values(by='fold_change', ascending=False).iloc[0:4]
+    #print(top_values)
+    df=pd.DataFrame(top_values)
+    df.plot(x="SYMBOL", y="fold_change", kind="bar",color ='blue')
+    plt.ylabel("Expression value")
+    plt.xlabel("names of genes")
+    plt.title("plot showing fold change")
+    plt.savefig('plot_result_2.png')
+
+plot(data_FC)
+
+
+
